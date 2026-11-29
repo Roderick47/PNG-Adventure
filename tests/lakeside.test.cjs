@@ -8,17 +8,28 @@ test("lake layout has safe spawn, checkpoint, finish and reachable permanent jum
  assert.ok(L.platforms.some(p=>L.checkpoint.x>=p.x&&L.checkpoint.x<p.x+p.w&&p.y===L.checkpoint.feet));
  assert.ok(L.platforms.some(p=>L.finish.x>=p.x&&L.finish.x<p.x+p.w&&p.y===L.finish.y));
  for(let i=1;i<L.platforms.length;i++){
-  const a=L.platforms[i-1],b=L.platforms[i],player={};
-  const ctl=C.create(L,player);ctl.reset(a.x+a.w-24,a.y);
-  for(let j=0;j<8;j++)ctl.step({right:true},1/120);
-  ctl.requestJump();
+  const a=L.platforms[i-1],b=L.platforms[i];
+  // Try several input timings; narrow decks require braking rather than
+  // holding right at full speed for the entire jump.
   let landed=false;
-  for(let j=0;j<150;j++){
-   ctl.step({right:true,jump:true},1/120);
-   if(player.grounded&&player.x>=b.x-13&&player.x<=b.x+b.w+13&&player.feet<=b.y){
-    landed=true;break;
+  for(const runup of [8,16,28]){
+   for(const releaseAt of [0,16,32,48,64,96,140]){
+    const player={},ctl=C.create(L,player);
+    ctl.reset(a.x+a.w-24-runup,a.y);
+    for(let j=0;j<8;j++)ctl.step({right:true},1/120);
+    ctl.requestJump();
+    let airborne=false;
+    for(let j=0;j<150;j++){
+     ctl.step({right:j<releaseAt,jump:true},1/120);
+     if(!player.grounded)airborne=true;
+     if(airborne&&player.grounded&&player.x>=b.x&&player.x<=b.x+b.w&&player.feet<=b.y){
+      landed=true;break;
+     }
+     if(player.feet>L.WATER_Y+80)break;
+    }
+    if(landed)break;
    }
-   if(player.feet>L.WATER_Y+80)break;
+   if(landed)break;
   }
   assert.ok(landed,"jump "+i+" to "+b.x);
  }

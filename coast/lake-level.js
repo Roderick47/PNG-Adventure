@@ -14,8 +14,8 @@
     [2990,350,168,"shore"],[3220,395,150,"boardwalk"],[3435,420,533,"shore"]
   ].map(([x,y,w,kind])=>({x,y,w,kind}));
   const upper=[
-    {x:710,y:292,w:110,kind:"shore"},{x:1180,y:312,w:120,kind:"shore"},
-    {x:2080,y:307,w:130,kind:"shore"},{x:3030,y:272,w:110,kind:"shore"}
+    {x:710,y:292,w:110,kind:"ledge"},{x:1180,y:312,w:120,kind:"ledge"},
+    {x:2080,y:307,w:130,kind:"ledge"},{x:3030,y:272,w:110,kind:"ledge"}
   ];
   const surfaces=platforms.concat(upper);
   const ladders=[{x:755,y:292,h:78},{x:1230,y:312,h:78},{x:2130,y:307,h:83}];

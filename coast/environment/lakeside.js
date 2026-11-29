@@ -60,6 +60,11 @@
   }
  }
  function platform(g,s,art,camera=0){
+  if(s.kind==="ledge"){
+   px(g,s.x,s.y,s.w,7,"#83b441");px(g,s.x,s.y+7,s.w,13,"#624b38");
+   for(let i=0;i<s.w;i+=12)px(g,s.x+i,s.y+9,Math.min(8,s.w-i),6,"#98734d");
+   return;
+  }
   if(s.kind!=="shore"){art.plank(g,s.x,s.y,s.w,s.kind);return;}
   const {x,y,w}=s;
   px(g,x,y,w,540-y,"#604936");px(g,x,y,w,8,"#83b441");
