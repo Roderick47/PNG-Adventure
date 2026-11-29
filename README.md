@@ -408,3 +408,10 @@ rewriting the controller.
 `tests/interactions.test.cjs` covers placement, proximity limits,
 deterministic drawing, reduced-motion preference, camera culling and
 unchanged level state.
+
+
+## Stage 02 — Lakeside Park
+
+Open [Lakeside Park](coast/lake.html) from the Stilt Village header or after clearing Stage 1. Stage 2 uses the existing custom player atlas and shared movement, touch controls, animations and audio. The lake scene uses the supplied photograph's upper landscape cropped and quantized to a 128×26, 16-colour texture, with separate scrolling lake reflections, trees, benches, grassy platforms and lily pads. The illustrated concept is a visual reference, not a baked gameplay screenshot. The 3,968-pixel stage features a permanent jumping route, optional canoe crossings and breakaway shortcuts, park visitors, 34 tokens, fish and crabs, a midpoint checkpoint and a park gate. Stage records are stored separately; Level 1 remains playable. No new runtime dependencies.
+
+Run `npm test` for regression and Stage 2 checks. Manual checks: desktop/mobile movement, crossing, checkpoint recovery, stage navigation, and visual readability on a real device.
