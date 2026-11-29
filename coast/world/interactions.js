@@ -44,10 +44,11 @@
  }
  function draw(g,camera,time,player,options={}){
   if(!g||typeof g.fillRect!=="function")throw new TypeError("Canvas required");
-  const active=nearest(player);
+  const objects=options.objects||OBJECTS;
+  const active=nearest(player,objects);
   const t=options.reducedMotion?0:Number.isFinite(time)?time:0;
   const x=Number.isFinite(camera)?camera:0;
-  for(const obj of OBJECTS){
+  for(const obj of objects){
    if(obj.x+32<x-48||obj.x-32>x+VIEW+48)continue;
    if(obj.kind==="sign"){
     px(g,obj.x-2,obj.y-33,5,33,"#654832");
