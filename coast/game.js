@@ -97,7 +97,7 @@
       actions='<button class="primary" data-action="resume">▶ RESUME</button><button data-action="play">RESTART</button>';
     }else if(type==="help"){
       title="HOW TO PLAY";
-      desc="← → or A/D: walk. Space: jump (hold for a higher jump). ↓ or S: crouch. ↑/↓ by a ladder: climb. On mobile, use the large touch controls. Reach the glowing finish sign at the end of the stage.";
+      desc="← → or A/D: walk. Space: jump (hold for a higher jump). ↓ or S: crouch. ↑/↓ by a ladder: climb. On mobile, drag the left joystick to move, climb, or crouch; use JUMP with your right thumb. Reach the glowing finish sign at the end of the stage.";
       actions='<button class="primary" data-action="play">▶ PLAY</button><button data-action="menu">BACK</button>';
     }else if(best){
       desc+=' Personal best: '+formatTime(best.time)+', '+best.coins+' tokens.';

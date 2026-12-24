@@ -1,5 +1,5 @@
 /* Offline caching for this small, fully static prototype. */
-const CACHE = "png-adventure-v0.21";
+const CACHE = "png-adventure-v0.22";
 const ASSETS = [
   "./", "./index.html", "./style.css", "./src/core.js", "./src/level.js", "./src/art.js", "./src/game.js",
   "./manifest.webmanifest", "./assets/icon.svg", "./assets/player/atlas.png",
