@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183a51">
-<meta name="description" content="Explore Stage 1: Stilt Village. A 90s-inspired PNG coastal platform adventure.">
-<title>Stilt Village | PNG Adventure</title>
+<meta name="description" content="Explore Stage 1: Buai Run. Collect buai, serve customers and race home across a PNG-inspired city.">
+<title>Buai Run | PNG Adventure</title>
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="stylesheet" href="./style.css">
 <script src="./level.js" defer></script>
+<script src="./city-level.js" defer></script>
+<script src="./world/buai-run.js" defer></script>
+<script src="./environment/city-art.js" defer></script>
 <script src="./player/character.js" defer></script>
 <script src="./sprites.js" defer></script>
 <script src="./environment/parallax.js" defer></script>
@@ -33,19 +36,20 @@
 <div class="page">
   <header class="site-header">
     <a href="../" class="brand">✦ PNG <span>ADVENTURE</span></a>
-    <div class="chapter"><span class="diamond">◆</span> WORLD 01 · COASTAL VILLAGE</div>
+    <div class="chapter"><span class="diamond">◆</span> WORLD 01 · CITY ADVENTURE</div>
     <a class="back" href="../">OTHER GAME MODES</a>
   </header>
   <main>
     <a href="./player/" class="back" style="display:inline-block;margin-bottom:10px">★ Character Workshop</a> <a href="./lake.html" class="back" style="display:inline-block;margin:0 0 10px 14px">▶ Level 2 · Lakeside Park</a>
-    <div class="stage-label"><span class="chip">01</span><div><h1>STILT VILLAGE</h1><p>Across the lagoon · pixel platform adventure</p></div></div>
-    <div class="play-area" id="play-area">
+    <div class="stage-label"><span class="chip">01</span><div><h1>BUAI RUN</h1><p>Jetties, markets and hillside settlements</p></div></div>
+    <div class="play-area city-play" id="play-area">
+      <div id="mission" class="mission hidden"><span id="objective"></span><span id="pursuit"></span><span id="timer">0:00</span></div>
       <div class="game-shell">
-        <canvas id="scene" width="960" height="540" aria-label="Playable coastal village platforming stage"></canvas>
+        <canvas id="scene" width="960" height="540" aria-label="Playable buai run city platforming stage"></canvas>
         <div id="hud" class="hud hidden">
           <div class="stat"><span>HEALTH</span><strong id="hearts">♥ ♥ ♥</strong></div>
-          <div class="stat"><span>SEA TOKENS</span><strong id="coins">◆ 0</strong></div>
-          <div class="stat"><span>TIME</span><strong id="timer">0:00</strong></div>
+          <div class="stat"><span>BUAI</span><strong id="coins">0</strong></div>
+          <div class="stat"><span>SOLD</span><strong id="sales">0/7</strong></div>
           <div class="hud-actions"><button type="button" id="audio" class="audio-btn" aria-label="Mute game sound" aria-pressed="true">♪ ON</button><button type="button" id="pause" class="pause-btn" aria-label="Pause the game">Ⅱ</button></div>
         </div>
         <div id="status" class="status" role="status"></div>
@@ -59,11 +63,11 @@
       </div>
     </div>
     <div class="below">
-      <div class="controls-hint"><span>↑ / E</span> TALK <span>◀ ▶</span> MOVE <span>SPACE</span> JUMP <span>↓</span> CROUCH <span>↑ ↓</span> CLIMB LADDERS</div>
-      <div class="touch-hint">Left joystick: move, climb, crouch or talk · Hold JUMP for more height</div>
+      <div class="controls-hint"><span>↑ / E</span> SELL / TALK <span>◀ ▶</span> MOVE <span>SPACE</span> JUMP <span>↓</span> CROUCH <span>↑ ↓</span> CLIMB LADDERS</div>
+      <div class="touch-hint">Left joystick: move / climb · UP near a customer to sell · Hold JUMP for more height</div>
       <button type="button" id="reset" class="restart">↻ RESTART</button>
     </div>
-    <p class="note">Phase 1 art-and-gameplay prototype. All characters, scenery, enemies and tiles are original pixel drawings created by the game. Free to play. Saves stay on this device.</p>
+    <p class="note">Level 1: Collect buai, serve seven customers, then get home. All characters, scenery, enemies and tiles are original pixel drawings created by the game. Free to play. Saves stay on this device.</p>
   </main>
 </div>
 </body>

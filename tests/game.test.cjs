@@ -50,7 +50,7 @@ test("game boots, jumps, scores and pauses with the art renderer loaded", () => 
   };
   vm.runInContext(source("game.js"), context);
   assert.match(elements.overlay.innerHTML, /ORIGINAL RUNNER/);
-  assert.match(elements.overlay.innerHTML, /PLAY STILT VILLAGE/);
+  assert.match(elements.overlay.innerHTML, /PLAY BUAI RUN/);
 
   listeners["overlay:click"]({
     target: { closest() { return { dataset: { action: "start" } }; } }
@@ -70,3 +70,4 @@ test("game boots, jumps, scores and pauses with the art renderer loaded", () => 
   listeners["document:keydown"]({ code: "KeyP", repeat: false, preventDefault() {} });
   assert.equal(elements.overlay.innerHTML, "");
 });
+

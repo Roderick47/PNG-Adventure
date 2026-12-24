@@ -4,15 +4,15 @@ Two free PNG-themed browser game modes: the new **Stilt Village** free-movement 
 
 **Prototype v0.3** — no backend, game framework, ads, account, payments or wagers. It works in an ordinary browser, and is an offline-capable installable PWA when hosted securely.
 
-## Stage 1: Stilt Village (Coastal Village Phase 1)
+## Stage 1: Buai Run (city adventure)
 
-Open `/coast/` for the new handcrafted stage. **This is the recommended game.**
+Open `/coast/`. Level 1 is now a 10,176-pixel world (three times the original 3,392-pixel village) with six districts, 30 main-route surfaces, 39 elevated platforms, and connected ladders. The player collects baskets of buai, sells to seven distinct customers (K2 per sale, virtual game currency), and reaches home. The first three customers are in the city market; police start pursuing the player near the midpoint once those three customers are served. A second officer joins later. The lower-route pursuit jumps across gaps; high routes provide opportunities to escape. Being caught costs a heart and returns the player to a safe point, preserving collected stock and completed sales within the run. All seven sales are required to finish.
 
-- **Keyboard:** Left/Right or A/D to move, Space to jump, Down/S to crouch, Up/Down at ladders to climb, P/Escape to pause.
-- **Touch:** Drag the left joystick to move, climb, crouch or talk; use the separate JUMP button. Hold jump for more height.
-- Cross the water on wooden boardwalks; visit stilt houses, climb to roofs, gather gold tokens, avoid crabs and timed leaping fish, reach the end jetty.
-- A checkpoint is midway through the level; player keeps three hearts and the fastest stage clear is saved locally.
-- Original generated pixel sprites are defined in `coast/sprites.js`; level geometry and hazards in `coast/level.js`; gameplay in `coast/game.js`. No external asset requests.
+- **Keyboard:** Left/Right or A/D to move, Space to jump, Down/S to crouch, Up/Down at ladders to climb, Up/E near customers to sell, P/Escape to pause.
+- **Touch:** Left joystick for movement, climbing and selling (push up near a customer), separate JUMP button. Hold jump for more height.
+- The objective bar points toward the next pickup or customer; signed baskets show supply quantities, customers display K or SOLD, and a red pursuit indicator announces the chase.
+- Original pixel-art customers, animated police, buai baskets, city storefronts and hillside terrain are authored in `coast/environment/city-art.js`. The layout and pure mission simulation are separated into `coast/city-level.js` and `coast/world/buai-run.js`.
+- Stage 2, the original endless runner, player physics and joystick remain separate and unchanged. A new best-time save key prevents old shorter-stage records from being compared with the new level.
 
 ## Original mode: Moresby Run
 
