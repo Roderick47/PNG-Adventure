@@ -52,11 +52,8 @@
         <div id="overlay" class="overlay"></div>
       </div>
       <div class="touch" role="group" aria-label="Touch game controls">
-        <div class="dpad" role="group" aria-label="Movement controls">
-          <button type="button" data-control="up" aria-label="Climb up" aria-pressed="false">▲</button>
-          <button type="button" data-control="left" aria-label="Move left" aria-pressed="false">◀</button>
-          <button type="button" data-control="down" aria-label="Crouch or climb down" aria-pressed="false">▼</button>
-          <button type="button" data-control="right" aria-label="Move right" aria-pressed="false">▶</button>
+        <div class="joystick" data-control="move" role="group" aria-label="Movement joystick: drag left or right to move, up to climb or talk, down to crouch or descend">
+          <span class="joystick-thumb" aria-hidden="true"></span>
         </div>
         <button type="button" class="jump-btn" data-control="jump" aria-label="Jump" aria-pressed="false"><span>JUMP</span><span class="jump-arrow" aria-hidden="true">↑</span></button>
       </div>

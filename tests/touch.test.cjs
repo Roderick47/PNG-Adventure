@@ -113,3 +113,96 @@ test("touch module contains no physics or render loop dependency",()=>{
  assert.equal(typeof module.create,"function");
  assert.equal("movePlayer" in module,false);
 });
+
+function joystickHarness(){
+  const handlers={}, changes=[], props={}, classes=new Set();
+  const stick={
+    dataset:{control:"move"},
+    getBoundingClientRect:()=>({left:10,top:20,width:100,height:100}),
+    style:{setProperty(k,v){props[k]=v}},
+    classList:{toggle(k,v){if(v)classes.add(k);else classes.delete(k)}},
+    setPointerCapture(id){stick.captured=id},
+    hasPointerCapture(id){return stick.captured===id},
+    releasePointerCapture(){stick.captured=null},
+    addEventListener(type,fn){handlers["move:"+type]=fn}
+  };
+  const jump={dataset:{control:"jump"},setPointerCapture(){},
+    addEventListener(type,fn){handlers["jump:"+type]=fn}};
+  const control=Touch.create([stick,jump],(action,held)=>changes.push([action,held]));
+  function fire(target,type,id,x=60,y=70){
+    handlers[target+":"+type]({pointerId:id,pointerType:"touch",button:0,clientX:x,clientY:y,cancelable:true,preventDefault(){}});
+  }
+  return {stick,control,changes,props,classes,fire};
+}
+
+test("joystick uses neutral dead zone, all four directions and diagonal movement without lifting",()=>{
+  const h=joystickHarness(), p=(x,y)=>h.fire("move","pointermove",1,x,y);
+  h.fire("move","pointerdown",1,62,72);
+  assert.equal(h.stick.captured,1);
+  assert.deepEqual(h.changes,[]);
+  p(90,70);
+  assert.equal(h.control.isPressed("right"),true);
+  p(100,30);
+  assert.equal(h.control.isPressed("right"),true);
+  assert.equal(h.control.isPressed("up"),true);
+  p(30,70);
+  assert.equal(h.control.isPressed("left"),true);
+  assert.equal(h.control.isPressed("right"),false);
+  assert.equal(h.control.isPressed("up"),false);
+  p(60,100);
+  assert.equal(h.control.isPressed("down"),true);
+  assert.equal(h.control.isPressed("left"),false);
+  p(60,70);
+  assert.ok(Touch.ACTIONS.every(action=>!h.control.isPressed(action)));
+  h.fire("move","pointerup",1);
+  assert.equal(h.props["--stick-x"],"0px");
+  assert.equal(h.props["--stick-y"],"0px");
+  assert.equal(h.classes.has("is-pressed"),false);
+  assert.equal(h.control.pointerCount(),0);
+});
+
+test("drag beyond circle is clamped; jump and joystick have independent pointer ownership",()=>{
+  const h=joystickHarness();
+  h.fire("move","pointerdown",1,1000,-1000);
+  const distance=Math.hypot(parseFloat(h.props["--stick-x"]),parseFloat(h.props["--stick-y"]));
+  assert.ok(Math.abs(distance-28)<.001);
+  h.fire("jump","pointerdown",2);
+  h.fire("move","pointerdown",3,0,70);
+  h.fire("move","pointermove",3,0,70);
+  assert.equal(h.control.pointerCount(),2);
+  assert.ok(h.control.isPressed("right")&&h.control.isPressed("up")&&h.control.isPressed("jump"));
+  h.fire("move","pointerup",3);
+  h.fire("move","pointercancel",1);
+  assert.equal(h.control.isPressed("right"),false);
+  assert.equal(h.control.isPressed("up"),false);
+  assert.equal(h.control.isPressed("jump"),true);
+  h.fire("jump","pointerup",2);
+  assert.equal(h.control.pointerCount(),0);
+});
+
+test("lost capture and clear recenter the joystick, and stale moves cannot restart it",()=>{
+  const h=joystickHarness();
+  h.fire("move","pointerdown",1,10,70);
+  h.fire("move","lostpointercapture",1);
+  h.fire("move","pointermove",1,90,70);
+  assert.equal(h.control.isPressed("left"),false);
+  assert.equal(h.control.isPressed("right"),false);
+  h.fire("move","pointerdown",2,90,70);
+  h.fire("jump","pointerdown",3);
+  h.control.clear();
+  h.fire("move","pointermove",2,10,70);
+  assert.equal(h.control.pointerCount(),0);
+  assert.ok(Touch.ACTIONS.every(action=>!h.control.isPressed(action)));
+  assert.equal(h.props["--stick-x"],"0px");
+});
+
+test("both playable adventure stages use the movement joystick and separate jump button",()=>{
+  const fs=require("node:fs");
+  for(const file of ["../coast/index.html","../coast/lake.html"]){
+    const html=fs.readFileSync(require.resolve(file),"utf8");
+    assert.match(html,/data-control="move"/);
+    assert.match(html,/class="joystick-thumb"/);
+    assert.match(html,/data-control="jump"/);
+    assert.doesNotMatch(html,/data-control="(?:left|right|up|down)"/);
+  }
+});

@@ -115,9 +115,9 @@ ladders, respawning, and frame-rate consistency.
 
 ## Phase 2.4.1 — Responsive mobile gamepad
 
-Stilt Village touch controls are now outside the canvas. On portrait coarse-pointer devices, the control dock sits **below** the stage; on landscape touch devices, it overlays the bottom corners. Direction buttons are approximately 58 × 58 CSS pixels (48 × 48 on short landscape screens); jump is 94 × 94 (82 × 82 on short landscape screens). Very narrow portrait screens use a 50-pixel directional fallback.
+Stilt Village touch controls are now outside the canvas. On portrait coarse-pointer devices, the control dock sits **below** the stage; on landscape touch devices, it overlays the bottom corners. A circular left-thumb joystick replaces the directional buttons in both Stilt Village and Lakeside Park. Drag left/right to walk, up to climb or talk, down to crouch or descend. Diagonal input is supported. The joystick is 126 CSS pixels (108 on short landscape screens); the separate right-thumb jump button is 94 × 94 (82 × 82 on short landscape screens).
 
-`coast/input/touch.js` tracks each pointer independently and exposes pressed visual feedback and accessible `aria-pressed` state. Two fingers on the same button do not release prematurely; simultaneous jump plus movement works; pointer cancellation, lost capture, pause, restart, and focus loss clear held touches. Keyboard and touch inputs are combined so neither can cancel the other. The existing physics, game levels, sprite art, scores, controls and save data remain unchanged.
+`coast/input/touch.js` tracks the joystick and jump pointers independently. The joystick has a neutral dead zone, bounded thumb travel, directional hysteresis and automatic recentering on release. Jump has pressed visual feedback and accessible `aria-pressed` state. Two fingers on the same button do not release prematurely; simultaneous jump plus movement works; pointer cancellation, lost capture, pause, restart, and focus loss clear held touches. Keyboard and touch inputs are combined so neither can cancel the other. The existing physics, game levels, sprite art, scores, controls and save data remain unchanged.
 
 Touch behavior is covered by `tests/touch.test.cjs`; the full game boot smoke test also loads the new adapter. The offline PWA cache now includes the touch adapter.
 
