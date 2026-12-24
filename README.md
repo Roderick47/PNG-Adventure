@@ -9,7 +9,7 @@ Two free PNG-themed browser game modes: the new **Stilt Village** free-movement 
 Open `/coast/` for the new handcrafted stage. **This is the recommended game.**
 
 - **Keyboard:** Left/Right or A/D to move, Space to jump, Down/S to crouch, Up/Down at ladders to climb, P/Escape to pause.
-- **Touch:** 5 on-screen controls for left, right, up, down and jump. Hold jump for more height.
+- **Touch:** Drag the left joystick to move, climb, crouch or talk; use the separate JUMP button. Hold jump for more height.
 - Cross the water on wooden boardwalks; visit stilt houses, climb to roofs, gather gold tokens, avoid crabs and timed leaping fish, reach the end jetty.
 - A checkpoint is midway through the level; player keeps three hearts and the fastest stage clear is saved locally.
 - Original generated pixel sprites are defined in `coast/sprites.js`; level geometry and hazards in `coast/level.js`; gameplay in `coast/game.js`. No external asset requests.
